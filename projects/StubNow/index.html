@@ -11,6 +11,35 @@
   <link rel="icon" href="../../assets/images/ss.svg">
   <link rel="stylesheet" href="../../css/type.css">
   <link rel="stylesheet" href="../../css/style.css">
+  <!-- The raw PNGs are 440 × 956. Draw the frame outside each image. -->
+  <style>
+    #experience .features {
+      --stage-height: calc(var(--screen-size, 15rem) * 956 / 440 + 4.5rem);
+      padding-right: 0;
+    }
+    #experience .screen {
+      position: static;
+      width: 100%;
+      height: var(--stage-height);
+      padding: 0;
+    }
+    #experience .screen > :is(.zoom, img) {
+      width: min(86%, var(--screen-size, 15rem));
+      box-sizing: content-box;
+      padding: 0.42rem;
+      background: #090a0d;
+      border-radius: 1rem;
+      box-shadow: 0 0 0 1px #22232b, 0 0 0 2px #98989c,
+                  0 0 0 3px #202027, 0 1rem 1.6rem #10061b50;
+    }
+    #experience .screen img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      filter: none;
+    }
+    .zoom:hover img { opacity: 1; filter: none; }
+  </style>
   <script src="../../js/case-study.js" defer></script>
 </head>
 <body id="top">
@@ -39,8 +68,8 @@
         </div>
         <figure>
           <img class="study-cover" src="images/cover.webp" width="1440" height="900"
-               alt="StubNow movie discovery screen with current releases and audience reactions.">
-          <figcaption class="meta">Concept mockup · Illustrative screens and sample data</figcaption>
+               alt="StubNow wordmark beside the In Theaters screen showing current releases.">
+          <figcaption class="meta">StubNow · In Theaters</figcaption>
         </figure>
       </div>
       <dl class="facts">
@@ -194,51 +223,83 @@
             <li>Share</li>
           </ol>
 
-          <!-- WIREFRAMES · ordinary image files, in reading order. -->
-          <h4 class="h2 subheading">Wireframe exploration</h4>
+          <!-- EARLY DESIGNS · static exports from the first Main App page. -->
+          <h4 class="h2 subheading">Early screen explorations</h4>
           <figure>
             <div class="wires">
-              <img src="images/wireframes/browse.svg" alt="Browse wireframe with a featured release and a row of movies leaving soon." width="230" height="425" loading="lazy">
-              <img src="images/wireframes/details.svg" alt="Film details wireframe with the audience breakdown directly above the reaction button." width="230" height="425" loading="lazy">
-              <img src="images/wireframes/review.svg" alt="Review wireframe with three reaction options and an optional text box." width="230" height="425" loading="lazy">
+              <img src="images/wireframes/01-now-showing.png" alt="Early Now Showing screen with a grid of movie posters and a bottom navigation bar." width="402" height="874" loading="lazy">
+              <img src="images/wireframes/02-film-details.png" alt="The Backrooms with three reaction percentages, a synopsis and a link to reviews." width="402" height="874" loading="lazy">
+              <img src="images/wireframes/03-review.png" alt="Early review screen with a poster, a 140-character field and three reaction icons." width="402" height="874" loading="lazy">
             </div>
-            <figcaption class="meta">Illustrative wireframes for browsing, deciding and reacting.</figcaption>
+            <figcaption class="meta">In the first version, viewers picked a poster, opened the film’s details and left a reaction.</figcaption>
           </figure>
         </section>
 
-        <!-- 5 · FINAL EXPERIENCE. Each <details> pairs one feature with one image.
-             Leave 'open' on just the first feature. -->
-        <section id="experience">
-          <h2 class="eyebrow nav">Final experience</h2>
+        <!-- 5 · FINAL EXPERIENCE. Each figure is always visible.
+             Copy a figure to add a screen, or a feature-row to start a new row.
+             Use the violet class for the second background. -->
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 class="eyebrow nav" id="experience-title">Final experience</h2>
           <h3 class="h1">Before and after the credits.</h3>
-          <p class="small">These example screens illustrate the concept. The films, reactions and audience figures are fictional.</p>
+          <!-- Static exports from Main App V2. Replace each matching PNG to update a screen. -->
           <div class="features">
-            <details name="features" open>
-              <summary class="h4">Discovery at a glance</summary>
-              <p>StubNow opens on films playing in theaters. A separate row shows what’s leaving soon, so moviegoers can catch a title before it disappears.</p>
-              <div class="screen"><img src="images/screens/01-discovery.webp" width="720" height="1443" loading="lazy" alt="Now showing and Leaving soon sections in the sample app."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">A reaction, not an essay</summary>
-              <p>Like, Dislike or Skip is enough to post a reaction. A 140-character note gives people room to explain what stuck with them.</p>
-              <div class="screen"><img src="images/screens/02-reaction.webp" width="720" height="1443" loading="lazy" alt="Like selected above a short optional review and a Share reaction button."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">Digestible stats</summary>
-              <p>A labeled bar shows how the audience reacted. People can see how the votes split, even when two films might have earned the same average score.</p>
-              <div class="screen"><img src="images/screens/03-stats.webp" width="720" height="1443" loading="lazy" alt="Film detail with labeled percentages for Like, Dislike and Skip."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">Relevant feeds</summary>
-              <p>Each film has its own feed. A viewer can read a few short reactions without sorting through posts about other movies.</p>
-              <div class="screen"><img src="images/screens/04-feed.webp" width="720" height="1443" loading="lazy" alt="A single movie’s feed of reactions with optional comments."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">A personal history</summary>
-              <p>The profile keeps a running record of films and reactions. Angie can revisit a recent favorite or see how her tastes change over time.</p>
-              <div class="screen"><img src="images/screens/05-profile.webp" width="720" height="1443" loading="lazy" alt="Angie’s sample profile with a breakdown of her reactions and recent films."></div>
-            </details>
+            <div class="feature-row">
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/01-home.png" width="440" height="956" loading="lazy"
+                       alt="In Theaters lists The Backrooms, Spider-Man and The Odyssey with time left, runtime and audience reactions.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">Discovery at a glance</h4>
+                  <p>See what’s playing tonight and which films are about to leave theaters.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/02-writing-review.png" width="440" height="956" loading="lazy"
+                       alt="A viewer has selected the heart for The Backrooms and can type a note before submitting.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A quick reaction</h4>
+                  <p>Choose Like, Dislike or Skip. Add up to 140 characters if you want to say more.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/03-film-reviews.png" width="440" height="956" loading="lazy"
+                       alt="The Backrooms shows a breakdown of likes, dislikes and skips above the audience reviews.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">Audience reactions</h4>
+                  <p>See how the vote split, then read what made people love a film or walk out early.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="feature-row violet">
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/04-profile.png" width="440" height="956" loading="lazy"
+                       alt="Julian’s profile shows reaction totals and his pick of the year, Marty Supreme.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A year in movies</h4>
+                  <p>The profile pairs a viewer’s reaction totals with their favorite film of the year.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/05-review-history.png" width="440" height="956" loading="lazy"
+                       alt="Personal review history with movie titles, posters, reaction icons and short notes.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A personal history</h4>
+                  <p>Revisit past reactions and see how your taste changes from one screening to the next.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
+          <p class="small">The ratings, profiles and reviews are sample data for this concept.</p>
         </section>
 
         <!-- 6 · IMPACT & REFLECTION. These are proposed tests, not results. -->
