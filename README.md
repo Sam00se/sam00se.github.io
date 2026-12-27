@@ -1,1 +1,0 @@
-# sam00se.github.io
