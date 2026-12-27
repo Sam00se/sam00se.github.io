@@ -10,8 +10,8 @@ Open `index.html` in your browser to see the site. Open the same folder in a cod
 | Project names, order, artwork or links | `index.html` | `PROJECT 1` and `PROJECT 2` |
 | Your on-page and printable résumé | `index.html` | `RÉSUMÉ` |
 | Your email | `index.html` | Replace **all** instances of `hello@example.com`, including the print version and mail link |
-| The original case study | `projects/stubnow.html` | The six numbered section comments |
-| The second case study | `projects/stubnow-copy.html` | The same six comments |
+| The original case study | `projects/stubnow/index.html` | The six numbered section comments |
+| The second case study | `projects/project-two/index.html` | The same six comments |
 | Type families, sizes, line heights or tracking | `css/type.css` | `:root` for sizes and the style names below it for weights and spacing |
 | Accent color, page width or margins | `css/style.css` | `--accent`, `--content`, `--gutter` |
 | The hero image | `assets/images/eclipse.webp` | Replace that file or change both image references under `.hero` in `css/style.css` |
@@ -20,18 +20,35 @@ Open `index.html` in your browser to see the site. Open the same folder in a cod
 
 **Before sharing publicly**, review the intro and résumé, set your email, and replace or remove the duplicate case study. The case study copy is an edited draft. The architecture summary and proposed tests are suggestions. Confirm they match your work. The portraits, movie art, interface examples and sample numbers are illustrative. Replace the example work with your own exports before presenting it as your design.
 
+## Working in VS Code
+
+Open the extracted folder with **File → Open Folder**. On GitHub, open the repository and press **.** (period) to open VS Code in your browser. Select **Explorer** in the left sidebar. Expand **projects** and then **stubnow** or **project-two**. Click the chevron to collapse a folder when you finish with it.
+
+Each project contains its own **index.html** and **images** folder. Keep the homepage at the top level. In VS Code, use **Ctrl+P** and type a folder name followed by `/index` to find the right page quickly.
+
+### Switching from the earlier ZIP
+
+If you already customized your copy, save a backup and keep your edits. The new ZIP starts from the original portfolio. You can bring over the two new project folders and edit only the project links and covers in your existing homepage. Use the following paths.
+
+| Project | Homepage link (`href`) | Cover (`src`) |
+| --- | --- | --- |
+| StubNow | `projects/stubnow/index.html` | `projects/stubnow/images/cover.webp` |
+| Second project | `projects/project-two/index.html` | `projects/project-two/images/cover.webp` |
+
+If you edited a case study, transfer your text and images into its new folder. Test the new links before removing old files. If you’ve already shared the old case study URLs, keep those pages available until you have updated the links.
+
 ## Add a project
 
-1. Duplicate `projects/stubnow.html` in the same folder. Give it a short lowercase name such as `projects/film-log.html`.
-2. In your copy, edit the browser title, meta description, overview, project facts and case study sections. If you remove a section, remove its link from `<nav id="chapters">` too. Keep each remaining link’s `href="#…"` paired with the corresponding section’s `id`.
-3. Put new images in `assets/images/`. Use distinct filenames to avoid changing other projects. Both starter pages use the same example images, so overwriting a shared file changes both pages.
-4. In `index.html`, copy one entire `<article class="project">` through its closing `</article>`. Paste the copy inside `<div class="projects">`. Change its link, picture, title, description and platform. Here is a complete example.
+1. In Explorer, right-click the **project-two** folder and choose **Copy**. Right-click **projects** and choose **Paste**. Rename the new folder to a short name such as **film-log**. Keep all project folders at the same level.
+2. Open `projects/film-log/index.html`. Edit the title, description, project facts and case study copy. Keep the section IDs paired with the links in `<nav id="chapters">`.
+3. Replace the images in `projects/film-log/images/`. You can reuse the same names in each project. The two starter projects have independent copies of every project image.
+4. Open the top-level `index.html`. Copy an entire `<article class="project">` through its closing `</article>` and paste it inside the projects grid. Change the folder name in **both** the link and the cover path, then update the title, description and platform. Here is an example.
 
 ```html
 <article class="project">
-  <a href="projects/film-log.html">
+  <a href="projects/film-log/index.html">
     <div class="cover">
-      <img src="assets/images/film-log.webp" alt="" width="1440" height="900">
+      <img src="projects/film-log/images/cover.webp" alt="" width="1440" height="900">
     </div>
     <div class="project-caption">
       <div>
@@ -46,18 +63,20 @@ Open `index.html` in your browser to see the site. Open the same folder in a cod
 
 5. Refresh the homepage, open the new project, then select **All work** to check the return path. The grid adds rows automatically. The project links are plain HTML.
 
-To replace only project two, edit its existing HTML and homepage entry. If you rename the file, update the matching link. To remove it, delete the second article and its project file.
+To replace project two, skip the copying steps and edit the existing folder and its homepage article. If you rename the folder, update both paths in the homepage article.
+
+When using the browser editor, open **Source Control**. Review the changes, click the **+** alongside **Changes** to stage the intended edits, enter a message and select **Commit & Push**. If other edits are listed, stage only the files you want to publish.
 
 ## Use your own images
 
-Homepage paths start with `assets/`. Project pages live one folder deeper, so their paths start with `../assets/`. Keep these relative paths so the site also works under a GitHub repository name. Capitalization matters.
+In a case study, `images/` refers to its own pictures and `../../` goes up two folders to the shared styles, scripts, logo and homepage. The page can be copied to any other folder directly inside `projects/` without changing these relative paths. Check filename capitalization.
 
-| Image | Suggested replacement |
+| Image inside each project | Suggested replacement |
 | --- | --- |
-| `discovery.webp` and `reactions.webp` | Project covers, 1440 × 900 or another 8∶5 size. Each is used on the homepage and in the matching project overview. |
-| `angie.webp` | Square persona portrait |
-| `browse.svg`, `details.svg`, `review.svg` | Three wireframes. Each is a standalone SVG. Replace with PNG or WebP by updating its `src`. |
-| `screen-0.webp` through `screen-4.webp` | Portrait screens for discovery, posting, statistics, feeds and profile, in that order |
+| `images/cover.webp` | 1440 × 900 or another 8∶5 image. It appears on the homepage and in the project overview. |
+| `images/persona.webp` | A square persona portrait |
+| `images/wireframes/` | Browse, details and review wireframes |
+| `images/screens/` | Five phone screens named by feature, in display order |
 
 Update each image’s `width`, `height` and descriptive `alt` text when replacing it. Keep the empty alt on the homepage covers when the adjacent project title and description already identify the link. Review the example captions after replacing the artwork. Click a wireframe or screen to enlarge it. Press Escape to close it.
 
