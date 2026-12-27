@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StubNow — Sammy Sosa</title>
+  <meta name="description" content="A mobile app concept for finding theatrical releases and sharing quick reactions. A UI/UX case study by Sammy Sosa.">
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="../assets/images/ss.svg">
+  <link rel="stylesheet" href="../css/type.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/case-study.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#overview">Skip to case study</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html" aria-label="Sammy Sosa, portfolio">
+        <img src="../assets/images/ss.svg" alt="" width="62" height="33">
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#resume">Résumé</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap study">
+    <!-- 1 · PROJECT OVERVIEW. Change the page title and description in <head> too. -->
+    <section id="overview" aria-labelledby="title">
+      <div class="study-lead">
+        <div>
+          <p class="eyebrow nav">Project overview</p>
+          <h1 class="display" id="title">StubNow</h1>
+          <p class="large">A distraction-free social cinema discovery tool.</p>
+        </div>
+        <figure>
+          <img class="study-cover" src="../assets/images/discovery.webp" width="1440" height="900"
+               alt="StubNow movie discovery screen with current releases and audience reactions.">
+          <figcaption class="meta">Concept mockup · Illustrative screens and sample data</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt class="label meta">Project type</dt>
+          <dd>Academic concept</dd>
+        </div>
+        <div>
+          <dt class="label meta">Platform</dt>
+          <dd>Mobile application</dd>
+        </div>
+        <div>
+          <dt class="label meta">Tools</dt>
+          <dd>Figma</dd>
+        </div>
+        <div>
+          <dt class="label meta">Scope</dt>
+          <dd>User research, product strategy, information architecture, interaction design and visual design</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="study-layout">
+      <!-- Keep each href paired with a section id below. -->
+      <aside class="contents">
+        <button type="button" class="toggle nav" aria-expanded="false" aria-controls="chapters" hidden>Jump to a section</button>
+        <nav id="chapters" aria-label="Case study sections">
+          <a href="#overview">Project overview</a>
+          <a href="#problem">Problem &amp; context</a>
+          <a href="#discovery">Discovery &amp; insights</a>
+          <a href="#architecture">Information architecture</a>
+          <a href="#experience">Final experience</a>
+          <a href="#reflection">Impact &amp; reflection</a>
+        </nav>
+      </aside>
+      <div class="chapters">
+        <!-- 2 · PROBLEM & CONTEXT -->
+        <section id="problem">
+          <h2 class="eyebrow nav">Problem &amp; context</h2>
+          <h3 class="h1">More information doesn’t always mean a better experience.</h3>
+          <p>Movie review platforms let people explore decades of film, rate each movie in detail and follow other fans. I wanted to know what happens when someone opens one of those apps with a much smaller question. What’s worth seeing in theaters tonight?</p>
+          <p>I focused on people who go to the movies regularly and want to share a quick opinion afterward. For them, browsing a whole film archive and settling on a precise score can get in the way.</p>
+          <div class="challenge">
+            <h4 class="meta label">Design challenge</h4>
+            <p class="h3">How can I help moviegoers pick a film and share a quick opinion with as little friction as possible?</p>
+          </div>
+        </section>
+
+        <!-- 3 · DISCOVERY & INSIGHTS. Copy one article for each finding. -->
+        <section id="discovery">
+          <h2 class="eyebrow nav">Discovery &amp; insights</h2>
+          <h3 class="h1">Understanding the modern moviegoer.</h3>
+          <p>I used an exploratory survey, a review of competing apps and persona development to understand how people choose movies and what makes them hesitate to post a review.</p>
+          <div class="insights">
+            <article>
+              <h4 class="h2">Too many steps get in the way.</h4>
+              <p>Respondents called out complicated navigation, excessive advertising and the extra steps it took to find what they wanted.</p>
+              <p class="response"><span class="meta label">Design response</span>I put current releases on the first screen and kept the main destinations within easy reach.</p>
+            </article>
+            <article>
+              <h4 class="h2">Sharing an opinion shouldn’t require expertise.</h4>
+              <p>Participants wanted to share their thoughts without having to write like a critic. Building the personas also made me question how easily people could translate a feeling into a precise score.</p>
+              <p class="response"><span class="meta label">Design response</span>I replaced stars with Like, Dislike and Skip. Anyone who wants to say more can add up to 140 characters.</p>
+            </article>
+            <article>
+              <h4 class="h2">A movie has to fit the evening.</h4>
+              <p>Survey respondents placed more value on how easy it was to go to the theater than on aggregate critic scores.</p>
+              <p class="response"><span class="meta label">Design response</span>I brought runtime and time left in theaters into the decision alongside genre and director.</p>
+            </article>
+          </div>
+
+          <!-- PERSONA · replace the sample portrait here. -->
+          <div class="persona">
+            <div class="person">
+              <img src="../assets/images/angie.webp" loading="lazy" alt="Illustrative portrait of Angie, a fictional moviegoer." width="623" height="623">
+              <div>
+                <p class="label meta">Persona</p>
+                <h4 class="h2">Angie</h4>
+                <p class="small">55 · Female · Retired nurse</p>
+                <blockquote class="large">“I love keeping my mind open to the story a movie has to tell at the movies. I see at least 2 movies every week!”</blockquote>
+              </div>
+            </div>
+            <p>After 25 years as a nurse, Angie has more time to see new releases with her husband. They’ve always watched movies together, at home and in theaters. She wants to keep a record of what she thinks while the film is fresh in her mind.</p>
+            <dl class="persona-details">
+              <div>
+                <dt class="h4">Goals</dt>
+                <dd>Discover new films, leave a short review and give other viewers room to form their own opinions.</dd>
+              </div>
+              <div>
+                <dt class="h4">Needs</dt>
+                <dd>A quick way to save a reaction after the show and a personal archive she can revisit later.</dd>
+              </div>
+              <div>
+                <dt class="h4">Pain points</dt>
+                <dd>Angie hesitates to give fewer than three stars because she knows how hard the crew worked. She likes the Like button on Letterboxd and wants an equally simple way to say a film wasn’t for her.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- 4 · INFORMATION ARCHITECTURE -->
+        <section id="architecture">
+          <h2 class="eyebrow nav">Information architecture</h2>
+          <h3 class="h1">What belongs on the first screen?</h3>
+          <p>I organized StubNow around the moments before and after a screening. Current releases lead to a film’s details and audience reactions. Once the credits roll, viewers can leave a reaction of their own. I kept friends’ activity and personal history separate so neither interrupts that path.</p>
+          <div class="priorities">
+            <div>
+              <h4>Must have</h4>
+              <ul>
+                <li>Current theatrical releases</li>
+                <li>Simplified movie reviews</li>
+                <li>Audience sentiment</li>
+                <li>Short written reactions</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Should have</h4>
+              <ul>
+                <li>Friends’ activity</li>
+                <li>Personal review history</li>
+                <li>Archived movie reception</li>
+                <li>Personal sentiment statistics</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Could have</h4>
+              <ul>
+                <li>Custom movie posters</li>
+                <li>Favorite movie showcase</li>
+                <li>Rewatch statistics</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Won’t have</h4>
+              <ul>
+                <li>Extensive custom lists</li>
+                <li>Long-form reviews</li>
+                <li>Granular star ratings</li>
+                <li>Unrestricted historical logging</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FLOW · edit the steps, or replace the <ol> with your own image. -->
+          <h4 class="h2 subheading">Primary user flow</h4>
+          <ol class="flow">
+            <li>Browse current releases</li>
+            <li>Open a film</li>
+            <li>Choose a reaction</li>
+            <li>Add a note <span class="meta">Optional</span></li>
+            <li>Share</li>
+          </ol>
+
+          <!-- WIREFRAMES · ordinary image files, in reading order. -->
+          <h4 class="h2 subheading">Wireframe exploration</h4>
+          <figure>
+            <div class="wires">
+              <img src="../assets/images/browse.svg" alt="Browse wireframe with a featured release and a row of movies leaving soon." width="230" height="425" loading="lazy">
+              <img src="../assets/images/details.svg" alt="Film details wireframe with the audience breakdown directly above the reaction button." width="230" height="425" loading="lazy">
+              <img src="../assets/images/review.svg" alt="Review wireframe with three reaction options and an optional text box." width="230" height="425" loading="lazy">
+            </div>
+            <figcaption class="meta">Illustrative wireframes for browsing, deciding and reacting.</figcaption>
+          </figure>
+        </section>
+
+        <!-- 5 · FINAL EXPERIENCE. Each <details> pairs one feature with one image.
+             Leave 'open' on just the first feature. -->
+        <section id="experience">
+          <h2 class="eyebrow nav">Final experience</h2>
+          <h3 class="h1">Before and after the credits.</h3>
+          <p class="small">These example screens illustrate the concept. The films, reactions and audience figures are fictional.</p>
+          <div class="features">
+            <details name="features" open>
+              <summary class="h4">Discovery at a glance</summary>
+              <p>StubNow opens on films playing in theaters. A separate row shows what’s leaving soon, so moviegoers can catch a title before it disappears.</p>
+              <div class="screen"><img src="../assets/images/screen-0.webp" width="720" height="1443" loading="lazy" alt="Now showing and Leaving soon sections in the sample app."></div>
+            </details>
+            <details name="features">
+              <summary class="h4">A reaction, not an essay</summary>
+              <p>Like, Dislike or Skip is enough to post a reaction. A 140-character note gives people room to explain what stuck with them.</p>
+              <div class="screen"><img src="../assets/images/screen-1.webp" width="720" height="1443" loading="lazy" alt="Like selected above a short optional review and a Share reaction button."></div>
+            </details>
+            <details name="features">
+              <summary class="h4">Digestible stats</summary>
+              <p>A labeled bar shows how the audience reacted. People can see how the votes split, even when two films might have earned the same average score.</p>
+              <div class="screen"><img src="../assets/images/screen-2.webp" width="720" height="1443" loading="lazy" alt="Film detail with labeled percentages for Like, Dislike and Skip."></div>
+            </details>
+            <details name="features">
+              <summary class="h4">Relevant feeds</summary>
+              <p>Each film has its own feed. A viewer can read a few short reactions without sorting through posts about other movies.</p>
+              <div class="screen"><img src="../assets/images/screen-3.webp" width="720" height="1443" loading="lazy" alt="A single movie’s feed of reactions with optional comments."></div>
+            </details>
+            <details name="features">
+              <summary class="h4">A personal history</summary>
+              <p>The profile keeps a running record of films and reactions. Angie can revisit a recent favorite or see how her tastes change over time.</p>
+              <div class="screen"><img src="../assets/images/screen-4.webp" width="720" height="1443" loading="lazy" alt="Angie’s sample profile with a breakdown of her reactions and recent films."></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 6 · IMPACT & REFLECTION. These are proposed tests, not results. -->
+        <section id="reflection">
+          <h2 class="eyebrow nav">Impact &amp; reflection</h2>
+          <h3 class="h1">Designing for less, with purpose.</h3>
+          <p>When I started, I thought simplicity would come from the layout. The bigger decision was what to leave out. Keeping the catalog focused on theatrical releases gave me room to show the details that help someone decide whether to go tonight.</p>
+          <p>StubNow is an academic concept. I’d need to test it with moviegoers to see whether the shorter path saves them effort and still gives them a reason to share.</p>
+          <div class="reflections">
+            <article>
+              <h4>Test the decision</h4>
+              <p>I’d give people a free evening and a time limit, then watch which details they use to pick a film and where they hesitate.</p>
+            </article>
+            <article>
+              <h4>Check the wording</h4>
+              <p>Does “Skip” mean “I’d pass on this movie” or “I don’t want to rate it”? I’d ask viewers to explain each choice before they post.</p>
+            </article>
+            <article>
+              <h4>Look at what gets lost</h4>
+              <p>I’d compare a reaction alone with one that includes a short note. Which helps another person decide, and when does the character limit get in the way?</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap study-footer footline nav">
+    <a href="../index.html#work">All work</a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

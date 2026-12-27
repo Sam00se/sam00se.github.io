@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sammy Sosa — UI/UX Designer</title>
+  <meta name="description" content="Selected work and résumé of Sammy Sosa, a UI/UX designer in Fort Worth, Texas with a background in art direction and visual communication.">
+  <meta name="theme-color" content="#101012">
+  <link rel="icon" href="assets/images/ss.svg">
+  <link rel="preload" href="assets/fonts/oxanium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/type.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- HEADER · the three links go to sections of this page. -->
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Sammy Sosa, back to top">
+        <img src="assets/images/ss.svg" alt="" width="62" height="33">
+      </a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INTRO · the Eclipse image and its positioning are in css/style.css. -->
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow nav">UI/UX Designer</p>
+          <h1 id="intro" class="display">Hey, I’m Sammy Sosa<span class="accent">.</span></h1>
+          <p class="large">I’m a Chicano designer who went from intern to creative director in five years. Now I bring my background in visual design and psychology to digital products.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">
+              <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M2 2h6.7v6.7H2zm9.3 0H18v6.7h-6.7zM2 11.3h6.7V18H2zm9.3 0H18V18h-6.7z"/>
+              </svg>
+              View work
+            </a>
+            <div class="location meta">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+                <path d="M2 12h20M4 6.2Q12 9 20 6.2M4 17.8Q12 15 20 17.8"/>
+              </svg>
+              <span>Fort Worth, TX<time data-clock>Central Time</time></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK · copy a whole <article> and change its link, image and text. -->
+    <section class="wrap work" id="work" aria-labelledby="work-heading">
+      <div class="section-heading">
+        <h2 id="work-heading" class="h1">Selected work</h2>
+      </div>
+      <div class="projects">
+        <!-- PROJECT 1 -->
+        <article class="project">
+          <a href="projects/stubnow.html">
+            <div class="cover">
+              <img src="assets/images/discovery.webp" alt="" width="1440" height="900">
+            </div>
+            <div class="project-caption">
+              <div>
+                <h3 class="h2">StubNow</h3>
+                <p>Finding a movie to see in theaters.</p>
+              </div>
+              <span class="meta">Mobile app</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- PROJECT 2 · independent copy, ready to replace -->
+        <article class="project">
+          <a href="projects/stubnow-copy.html">
+            <div class="cover">
+              <img src="assets/images/reactions.webp" alt="" width="1440" height="900">
+            </div>
+            <div class="project-caption">
+              <div>
+                <h3 class="h2">StubNow</h3>
+                <p>Sharing a reaction after the credits roll.</p>
+              </div>
+              <span class="meta">Mobile app</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- RÉSUMÉ · this section also becomes the printable PDF. -->
+    <section class="wrap resume" id="resume" aria-labelledby="resume-heading">
+      <div class="section-heading">
+        <h2 id="resume-heading" class="h1">Résumé</h2>
+        <button type="button" class="button outline" data-print hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/>
+          </svg>
+          Print / PDF
+        </button>
+      </div>
+      <div class="resume-grid">
+        <div>
+          <h3 class="h2">Samuel H. Sosa III</h3>
+          <p>UI/UX Designer · Fort Worth, Texas</p>
+          <p class="print-contact">hello@example.com</p>
+        </div>
+        <div class="resume-details">
+          <div>
+            <h3 class="label nav">Experience</h3>
+            <h4>Agency design &amp; creative direction</h4>
+            <p class="meta">2020 – 2025</p>
+            <p>I started as a design intern and grew into a creative director role. I worked with writers, strategists and clients on brand identities, campaigns and websites.</p>
+          </div>
+          <div>
+            <h3 class="label nav">Education</h3>
+            <p>UI/UX coursework at the University of Texas at Arlington</p>
+            <p>Bachelor’s in Visual Communications, minor in Psychology</p>
+            <p>Associate degree in Visual Arts</p>
+          </div>
+          <div>
+            <h3 class="label nav">Skills &amp; tools</h3>
+            <p>User research, information architecture, wireframing, prototyping, visual design, art direction, Figma and Adobe Creative Cloud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT · replace every hello@example.com in this file before publishing. -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <p class="eyebrow nav">Contact</p>
+      <a class="email h1" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="footline meta">
+        <span>© Sammy Sosa</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
