@@ -2,6 +2,15 @@
 
 Open `index.html` in your browser to see the site. Open the same folder in a code editor to make changes. Save, then refresh the browser. The site runs directly from its files. There is no install or build step.
 
+## Replace the website on GitHub Pages
+
+1. Unzip the download. Open the folder where you see `index.html` alongside `assets`, `css`, `js` and `projects`.
+2. In your current repository, put those files and folders at the same level as your existing homepage. Include `.nojekyll` and this guide. Keep your existing `CNAME` if you use a custom domain. Keep `.git` and any repository settings in place.
+3. In VS Code, check **Source Control** for any personal edits you want to keep. Stage the site files and commit and push to the branch used by Pages.
+4. Check the live homepage, both project links and the Contact link. If a tab still shows the old icon, open the site in a new tab or do a hard refresh.
+
+The first StubNow case study includes your eight static Figma exports. The second project is a separate copy with sample artwork that you can replace.
+
 ## Start here
 
 | If you want to change… | Open | Find |
@@ -9,16 +18,19 @@ Open `index.html` in your browser to see the site. Open the same folder in a cod
 | Your introduction or location | `index.html` | `INTRO` |
 | Project names, order, artwork or links | `index.html` | `PROJECT 1` and `PROJECT 2` |
 | Your on-page and printable résumé | `index.html` | `RÉSUMÉ` |
-| Your email | `index.html` | Replace **all** instances of `hello@example.com`, including the print version and mail link |
+| Your email | `index.html` | Search for `sosasammy45@gmail.com` and update the footer text, mail link and printable résumé |
 | The original case study | `projects/stubnow/index.html` | The six numbered section comments |
 | The second case study | `projects/project-two/index.html` | The same six comments |
+| Final screens and captions | Each project's `index.html` | `5 · FINAL EXPERIENCE` |
+| Gallery colors and phone size | `css/style.css` | `--art` and `--screen-size` |
 | Type families, sizes, line heights or tracking | `css/type.css` | `:root` for sizes and the style names below it for weights and spacing |
 | Accent color, page width or margins | `css/style.css` | `--accent`, `--content`, `--gutter` |
 | The hero image | `assets/images/eclipse.webp` | Replace that file or change both image references under `.hero` in `css/style.css` |
-| The monogram and favicon | `assets/images/ss.svg` | Replace the SVG to update every page |
-| Clock location | `js/site.js` | `America/Chicago` is the time zone for Fort Worth. The visible city is in `index.html` |
+| Navigation | All three HTML files | The `<nav class="wrap bar">` inside the header |
+| Orange tab icon | `assets/images/orange.svg` | The 32 px PNG fallback is `assets/images/orange-32.png`. All three pages use these two files. |
+| Clock | `index.html` and `js/site.js` | Find `Dallas–Fort Worth Metroplex` in the homepage. The script uses `America/Chicago` for local time and daylight saving. |
 
-**Before sharing publicly**, review the intro and résumé, set your email, and replace or remove the duplicate case study. The case study copy is an edited draft. The architecture summary and proposed tests are suggestions. Confirm they match your work. The portraits, movie art, interface examples and sample numbers are illustrative. Replace the example work with your own exports before presenting it as your design.
+**Before sharing publicly**, review the résumé and replace or remove the duplicate project when you have another case study ready. The first project uses your own Figma screens. The persona portrait and the second project’s example designs are illustrative.
 
 ## Working in VS Code
 
@@ -26,16 +38,14 @@ Open the extracted folder with **File → Open Folder**. On GitHub, open the rep
 
 Each project contains its own **index.html** and **images** folder. Keep the homepage at the top level. In VS Code, use **Ctrl+P** and type a folder name followed by `/index` to find the right page quickly.
 
-### Switching from the earlier ZIP
+### Project paths
 
-If you already customized your copy, save a backup and keep your edits. The new ZIP starts from the original portfolio. You can bring over the two new project folders and edit only the project links and covers in your existing homepage. Use the following paths.
+Each project uses its own cover image for both the homepage and the project overview.
 
 | Project | Homepage link (`href`) | Cover (`src`) |
 | --- | --- | --- |
 | StubNow | `projects/stubnow/index.html` | `projects/stubnow/images/cover.webp` |
 | Second project | `projects/project-two/index.html` | `projects/project-two/images/cover.webp` |
-
-If you edited a case study, transfer your text and images into its new folder. Test the new links before removing old files. If you’ve already shared the old case study URLs, keep those pages available until you have updated the links.
 
 ## Add a project
 
@@ -69,18 +79,26 @@ When using the browser editor, open **Source Control**. Review the changes, clic
 
 ## Use your own images
 
-In a case study, `images/` refers to its own pictures and `../../` goes up two folders to the shared styles, scripts, logo and homepage. The page can be copied to any other folder directly inside `projects/` without changing these relative paths. Check filename capitalization.
+In a case study, `images/` refers to its own pictures and `../../` goes up two folders to the shared styles, scripts, tab icon and homepage. The page can be copied to any other folder directly inside `projects/` without changing these relative paths. Check filename capitalization.
 
 | Image inside each project | Suggested replacement |
 | --- | --- |
 | `images/cover.webp` | 1440 × 900 or another 8∶5 image. It appears on the homepage and in the project overview. |
 | `images/persona.webp` | A square persona portrait |
-| `images/wireframes/` | Browse, details and review wireframes |
+| `images/wireframes/` | Earlier designs for browsing, film details and writing a review |
 | `images/screens/` | Five phone screens named by feature, in display order |
 
 Update each image’s `width`, `height` and descriptive `alt` text when replacing it. Keep the empty alt on the homepage covers when the adjacent project title and description already identify the link. Review the example captions after replacing the artwork. Click a wireframe or screen to enlarge it. Press Escape to close it.
 
-The feature gallery uses one `<details name="features">` per screen. Duplicate a block to add a feature. Keep the `open` attribute on the first block only. The flow diagram is an ordered list. Edit the five steps directly, or replace that list with an image of your own flow.
+The first project uses three early PNGs in `images/wireframes/` and five final PNGs in `images/screens/`. They are local snapshots of your Figma frames. Replacing files with exports of the same size and name updates the page. The phone edge is drawn by the small style block in `projects/stubnow/index.html`. Its dimensions match the 440 × 956 final frames.
+
+### Edit the Final experience gallery
+
+Each `<figure>` contains one screen and the caption below it. To move a feature, move everything from `<figure>` through `</figure>`. Duplicate one to add a screen. For two or three screens in a group, put those figures in the same `<div class="feature-row">`. For a new group, duplicate a whole row. Add or remove the `violet` class on the row to switch between the violet and orange backgrounds.
+
+On phones and tablets the screens stack in reading order, with each caption directly under its image. All the features are visible without JavaScript in this version. Selecting an image opens a larger view when JavaScript is available.
+
+The flow diagram in the previous chapter is an ordered list. Edit the five steps directly, or replace that list with an image of your own flow.
 
 ## Type and layout
 
@@ -88,9 +106,9 @@ All ten styles from the supplied type sheet are in `css/type.css`. Each size has
 
 A default browser uses 16px per rem. Divide a desired pixel size by 16 to get rem. For example, 40px is 2.5rem. A line height of 165% is `1.65`. Tracking of −2% is `-.02em`. The font files and their open licenses are included in `assets/fonts/` for Oxanium, IBM Plex Mono and Inter.
 
-The optional scripts handle the Fort Worth clock, printing, section navigation and enlarged images. Text and project links live in HTML. To save a PDF, choose **Print / PDF** under Résumé, then select **Save as PDF** in your browser. Turn off browser headers and footers if you see a date or URL.
+The optional scripts handle the Dallas–Fort Worth clock, printing, section navigation and enlarged images. Text and project links live in HTML. To save a PDF, choose **Print / PDF** under Résumé, then select **Save as PDF** in your browser. Turn off browser headers and footers if you see a date or URL.
 
-## Publish to GitHub Pages
+## Publish a new GitHub Pages site
 
 1. Sign in to GitHub. Create a repository named `YOUR-USERNAME.github.io` for a personal site, or use a name like `portfolio` for a site at `YOUR-USERNAME.github.io/portfolio/`. Use your actual GitHub username. GitHub Free supports Pages from public repositories.
 2. Unzip first. Upload the **contents** of the folder so `index.html`, `assets/`, `css/`, `js/` and `projects/` all sit at the repository root. Include the empty `.nojekyll` file for plain static publishing. Commit to `main`.

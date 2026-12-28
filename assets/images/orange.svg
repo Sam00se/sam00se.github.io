@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Orange</title>
+  <path fill="#66b941" d="M15 8C15 2 21 0 28 1c-1 5-5 9-13 7Z"/>
+  <path fill="#ff8414" d="M15.5 8C8 6 2 11 2 18.5 2 26 8 31 15.5 31S29 26 29 18.5C29 11 23 6 15.5 8Z"/>
+  <path d="M7 17q.8-3.4 4-4.5" fill="none" stroke="#ffcb66" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

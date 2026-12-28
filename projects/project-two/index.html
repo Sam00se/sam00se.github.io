@@ -8,7 +8,8 @@
   <title>StubNow — Sammy Sosa</title>
   <meta name="description" content="A mobile app concept for finding theatrical releases and sharing quick reactions. A UI/UX case study by Sammy Sosa.">
   <meta name="theme-color" content="#101012">
-  <link rel="icon" href="../../assets/images/ss.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/orange-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/images/orange.svg">
   <link rel="stylesheet" href="../../css/type.css">
   <link rel="stylesheet" href="../../css/style.css">
   <script src="../../js/case-study.js" defer></script>
@@ -16,16 +17,11 @@
 <body id="top">
   <a class="skip" href="#overview">Skip to case study</a>
   <header class="masthead">
-    <div class="wrap bar">
-      <a class="brand" href="../../index.html" aria-label="Sammy Sosa, portfolio">
-        <img src="../../assets/images/ss.svg" alt="" width="62" height="33">
-      </a>
-      <nav aria-label="Main">
-        <a href="../../index.html#work">Work</a>
-        <a href="../../index.html#resume">Résumé</a>
-        <a href="../../index.html#contact">Contact</a>
-      </nav>
-    </div>
+    <nav class="wrap bar" aria-label="Main">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#resume">Résumé</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
   </header>
 
   <main class="wrap study">
@@ -206,39 +202,65 @@
           </figure>
         </section>
 
-        <!-- 5 · FINAL EXPERIENCE. Each <details> pairs one feature with one image.
-             Leave 'open' on just the first feature. -->
-        <section id="experience">
-          <h2 class="eyebrow nav">Final experience</h2>
+        <!-- 5 · FINAL EXPERIENCE. Each figure is always visible.
+             Copy a figure to add a screen, or a feature-row to start a new row.
+             Use the violet class for the second background. -->
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 class="eyebrow nav" id="experience-title">Final experience</h2>
           <h3 class="h1">Before and after the credits.</h3>
-          <p class="small">These example screens illustrate the concept. The films, reactions and audience figures are fictional.</p>
           <div class="features">
-            <details name="features" open>
-              <summary class="h4">Discovery at a glance</summary>
-              <p>StubNow opens on films playing in theaters. A separate row shows what’s leaving soon, so moviegoers can catch a title before it disappears.</p>
-              <div class="screen"><img src="images/screens/01-discovery.webp" width="720" height="1443" loading="lazy" alt="Now showing and Leaving soon sections in the sample app."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">A reaction, not an essay</summary>
-              <p>Like, Dislike or Skip is enough to post a reaction. A 140-character note gives people room to explain what stuck with them.</p>
-              <div class="screen"><img src="images/screens/02-reaction.webp" width="720" height="1443" loading="lazy" alt="Like selected above a short optional review and a Share reaction button."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">Digestible stats</summary>
-              <p>A labeled bar shows how the audience reacted. People can see how the votes split, even when two films might have earned the same average score.</p>
-              <div class="screen"><img src="images/screens/03-stats.webp" width="720" height="1443" loading="lazy" alt="Film detail with labeled percentages for Like, Dislike and Skip."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">Relevant feeds</summary>
-              <p>Each film has its own feed. A viewer can read a few short reactions without sorting through posts about other movies.</p>
-              <div class="screen"><img src="images/screens/04-feed.webp" width="720" height="1443" loading="lazy" alt="A single movie’s feed of reactions with optional comments."></div>
-            </details>
-            <details name="features">
-              <summary class="h4">A personal history</summary>
-              <p>The profile keeps a running record of films and reactions. Angie can revisit a recent favorite or see how her tastes change over time.</p>
-              <div class="screen"><img src="images/screens/05-profile.webp" width="720" height="1443" loading="lazy" alt="Angie’s sample profile with a breakdown of her reactions and recent films."></div>
-            </details>
+            <div class="feature-row">
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/01-discovery.webp" width="720" height="1443" loading="lazy" alt="Now showing and Leaving soon sections in the sample app.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">Discovery at a glance</h4>
+                  <p>See what’s playing tonight and which films are about to leave theaters.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/02-reaction.webp" width="720" height="1443" loading="lazy" alt="Like selected above a short optional review and a Share reaction button.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A quick reaction</h4>
+                  <p>Choose Like, Dislike or Skip. Add up to 140 characters if you want to say more.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/03-stats.webp" width="720" height="1443" loading="lazy" alt="Film detail with labeled percentages for Like, Dislike and Skip.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">Audience sentiment</h4>
+                  <p>Three labeled percentages show where the audience agreed and where it split.</p>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="feature-row violet">
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/04-feed.webp" width="720" height="1443" loading="lazy" alt="A single movie’s feed of reactions with optional comments.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A feed for each film</h4>
+                  <p>Read short reactions from other moviegoers without losing your place on the film’s page.</p>
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="screen">
+                  <img src="images/screens/05-profile.webp" width="720" height="1443" loading="lazy" alt="Angie’s sample profile with a breakdown of her reactions and recent films.">
+                </div>
+                <figcaption>
+                  <h4 class="h2">A personal history</h4>
+                  <p>Revisit past reactions and see how your taste changes from one screening to the next.</p>
+                </figcaption>
+              </figure>
+            </div>
           </div>
+          <p class="small">These concept screens use fictional films, audience ratings and reviews.</p>
         </section>
 
         <!-- 6 · IMPACT & REFLECTION. These are proposed tests, not results. -->

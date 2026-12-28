@@ -1,6 +1,6 @@
 /* Optional enhancements only. Every page, image and link works without JS. */
 
-// Local time follows daylight saving time in Fort Worth automatically.
+// Local time follows daylight saving time in the Dallas–Fort Worth Metroplex automatically.
 const clock = document.querySelector("[data-clock]");
 if (clock) {
   const formatter = new Intl.DateTimeFormat("en-US", {

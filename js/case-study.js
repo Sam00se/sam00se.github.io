@@ -1,5 +1,4 @@
-/* The six chapter links and the native feature gallery work without a script.
-   This adds a small-screen menu and highlights the chapter currently being read. */
+// Section navigation for the case studies.
 const toggle = document.querySelector(".toggle");
 const chapters = document.querySelector("#chapters");
 const links = [...chapters.querySelectorAll("a")];
@@ -29,15 +28,32 @@ markChapter();
 window.addEventListener("scroll", markChapter, { passive: true });
 window.addEventListener("resize", markChapter);
 
-// On phones, closing a tall panel above the selected one can move the new
-// heading offscreen. Keep the chosen heading and its description in view.
-document.querySelectorAll(".features details").forEach(panel => {
-  panel.addEventListener("toggle", () => {
-    if (!panel.open || !toggle.offsetWidth || !panel.contains(document.activeElement)) return;
-    const top = panel.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight / 3) panel.scrollIntoView({ block: "start" });
+// Compatibility for a project that still has the original expandable markup.
+// Convert it once, keeping its own headings, words, and local image paths.
+// New project pages already use figures and need no JavaScript to show them.
+const gallery = document.querySelector("#experience .features");
+const olderFeatures = gallery?.querySelectorAll(":scope > details");
+if (olderFeatures?.length) {
+  const rows = [];
+  olderFeatures.forEach((item, i) => {
+    if (i % 3 === 0) {
+      const row = document.createElement("div");
+      row.className = rows.length % 2 ? "feature-row violet" : "feature-row";
+      rows.push(row);
+    }
+    const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
+    const title = document.createElement("h4");
+    title.className = "h2";
+    title.textContent = item.querySelector("summary").textContent;
+    caption.append(title, ...item.querySelectorAll("p"));
+    figure.append(item.querySelector(".screen"), caption);
+    rows[rows.length - 1].append(figure);
   });
-});
+  gallery.replaceChildren(...rows);
+  const note = document.querySelector("#experience > .small");
+  if (note) gallery.after(note);
+}
 
 // Zoom any screen or wireframe. The preview reuses the image and alt text
 // from the HTML, so a replacement needs to be made in just one place.

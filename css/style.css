@@ -44,11 +44,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .skip { position: fixed; top: -10rem; z-index: 10; padding: 1rem; background: var(--panel); }
 .skip:focus { top: .5rem; left: .5rem; }
 .masthead { border-bottom: 1px solid #ffffff1f; }
-.bar, nav, .brand, .button, .section-heading, .footline, .eyebrow { display: flex; align-items: center; }
-.bar, .footline { justify-content: space-between; }
-.bar { min-height: 80px; }
-.brand { width: 62px; min-height: 44px; }
-.brand:hover { opacity: .77; }
+nav, .button, .section-heading, .footline, .eyebrow { display: flex; align-items: center; }
+.footline { justify-content: space-between; }
+.bar { justify-content: center; min-height: 80px; flex-wrap: wrap; }
 nav { gap: clamp(2rem, 3.3vw, 3.5rem); }
 nav a, .footline a { display: inline-flex; align-items: center; min-height: 44px; }
 .button {
@@ -67,7 +65,7 @@ nav a, .footline a { display: inline-flex; align-items: center; min-height: 44px
 .icon { width: 1.25rem; height: 1.25rem; flex: none; }
 .eyebrow, .label { text-transform: uppercase; color: var(--accent); }
 .eyebrow { gap: .8rem; }
-/* The three cuts echo the angles in the SS mark. */
+/* Angled stripes mark section headings. */
 .eyebrow::before, .section-heading::after {
   content: "";
   width: 25px;
@@ -157,10 +155,9 @@ dt { margin-bottom: .5rem; }
   display: grid;
   align-items: start;
   grid-template-columns: 15.75rem minmax(0, 1fr);
-  gap: clamp(3rem, 6vw, 6rem);
+  column-gap: clamp(3rem, 6vw, 6rem);
   padding-top: var(--space);
 }
-.contents { position: sticky; top: 3rem; }
 .toggle { display: none; }
 #chapters { display: grid; gap: 0; }
 #chapters a {
@@ -243,39 +240,102 @@ dt { margin-bottom: .5rem; }
   border-radius: var(--radius);
 }
 
-/* Each native disclosure opens its screen on the right. No slider library. */
-.features {
-  position: relative;
-  padding-right: 48%;
-  margin-top: 2rem;
-}
-.features:has(details[open]) { min-height: 34rem; }
-.features details { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-.features details:last-child { border-bottom: 1px solid var(--line); }
-.features summary, .toggle {
+.toggle {
   cursor: pointer;
-  list-style: none;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
 }
-.features summary { display: flex; padding: 1.2rem 0; }
-.features summary::-webkit-details-marker { display: none; }
-.features summary::after, .toggle::after { content: "+"; }
-.features details[open] summary::after, .toggle[aria-expanded="true"]::after { content: "−"; }
-.features details[open] summary, .features summary:hover { color: var(--accent); }
-.features p { margin: -.25rem 0 1.5rem; }
-.screen {
+.toggle::after { content: "+"; }
+.toggle[aria-expanded="true"]::after { content: "−"; }
+
+/* The text chapters have a sticky index. Give the screens the full page width.
+   The index ends above the gallery so it never covers a mockup. */
+.chapters { display: contents; }
+.chapters > section { grid-column: 2; }
+.contents { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; position: static; }
+#chapters { position: sticky; top: 3rem; }
+#experience, #reflection { grid-column: 1 / -1; }
+.chapters #experience { padding-top: clamp(2.75rem, 4.4vw, 4.5rem); }
+#experience .h1 { margin-bottom: 0; }
+#experience .small { margin-top: 1.5rem; color: var(--muted); }
+
+/* FINAL EXPERIENCE · edit the two backgrounds here.
+   Each row shares a single field of color across its screens. */
+.features {
+  --screen-size: clamp(13rem, 20vw, 17.25rem);
+  --stage-height: calc(2 * var(--screen-size) + 4.5rem);
+  margin-top: 2rem;
+  display: grid;
+  gap: clamp(3rem, 5vw, 4.5rem);
+}
+.feature-row {
+  --art:
+    repeating-radial-gradient(ellipse 93% 100% at 115% 135%,
+      #ffebd23b 0 1px, transparent 1.8px 13px, transparent 20px),
+    radial-gradient(ellipse at 20% 0%, #ff9856, transparent 65%),
+    linear-gradient(140deg, #fe6424 5%, #fb4b21 58%, #a82737);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  position: relative;
+  isolation: isolate;
+}
+.feature-row.violet {
+  --art:
+    repeating-radial-gradient(ellipse 94% 105% at -10% -65%,
+      #ffffff4a 0 1px, transparent 1.8px 15px, transparent 22px),
+    radial-gradient(ellipse at 73% 95%, #b8b5ff 5%, transparent 64%),
+    linear-gradient(125deg, #414fbb 0%, #7990ff 50%, #8663d3);
+}
+.feature-row::before {
+  content: "";
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 43%;
+  inset: 0 0 auto;
+  height: var(--stage-height);
+  background: var(--art);
+  border-radius: var(--radius);
+  z-index: -1;
+}
+.feature-row figure { min-width: 0; }
+.screen {
   display: grid;
   place-items: center;
-  background: linear-gradient(145deg, #26262e, #1d1c22);
-  border-radius: var(--radius);
-  padding: 1.5rem;
+  height: var(--stage-height);
+  min-width: 0;
 }
-.screen img { width: min(100%, 15.2rem); }
+.screen img {
+  width: min(var(--screen-size), 92%);
+  height: auto;
+  max-height: calc(var(--stage-height) - 2.5rem);
+  object-fit: contain;
+  filter: drop-shadow(0 .8rem 1rem #120b2447);
+}
+.feature-row figcaption {
+  margin: 1.45rem auto 0;
+  padding-inline: 1.15rem;
+  text-align: center;
+}
+.feature-row h4 { color: var(--text); }
+.feature-row p { max-width: 43ch; margin: .55rem auto 0; }
+
+/* The closing takeaways follow the width of the gallery. */
+#reflection {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  column-gap: 6%;
+  align-items: start;
+}
+#reflection > .eyebrow { grid-column: 1; grid-row: 1; }
+#reflection > .h1 { grid-column: 1; grid-row: 1 / span 2; margin-top: 2.5rem; }
+#reflection > p { grid-column: 2; }
+.reflections {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
 .reflections article { border-top: 1px solid var(--line); padding-top: 1.6rem; margin-top: 1.6rem; }
 .reflections h4 { margin-bottom: .5rem; color: var(--text); }
 .study-footer { padding-block: 1.5rem; border-top: 1px solid var(--line); margin-top: 0; }
@@ -293,7 +353,8 @@ dt { margin-bottom: .5rem; }
   min-width: 0;
 }
 .zoom:focus-visible { outline-offset: 2px; }
-.zoom:hover img { filter: brightness(1.08); }
+.zoom:hover img { opacity: .94; }
+.screen .zoom { width: min(100%, var(--screen-size) + 1.75rem); }
 dialog {
   padding: 0;
   border: none;
@@ -333,8 +394,7 @@ body:has(dialog[open]) { overflow: hidden; }
     --space: 3.75rem;
   }
   .bar { min-height: 66px; }
-  .brand { width: 46px; }
-  nav { gap: clamp(.9rem, 4.6vw, 2rem); }
+  nav { gap: clamp(1.5rem, 7.5vw, 2.5rem); }
   .hero {
     background-image: linear-gradient(to bottom, #0b0b0c33, #0b0b0c05 19%, #0b0b0cd9 49%, #0d0d0f 98%),
                       url("../assets/images/eclipse.webp");
@@ -343,7 +403,7 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   .hero-copy { padding-block: clamp(7.75rem, 24vw, 11rem) 2.75rem; }
   .hero h1 { margin: 1rem 0; }
-  .hero-actions { gap: clamp(.5rem, 10vw - 1.35rem, 1.65rem); margin-top: 1.65rem; }
+  .hero-actions { gap: 1.25rem 1.65rem; margin-top: 1.65rem; }
   .button { padding: .7rem clamp(.625rem, 7vw - .75rem, 1rem); min-height: 44px; gap: .5rem; }
   .location { gap: .45rem; }
   .location .icon { width: 1.25rem; height: 1.25rem; }
@@ -353,6 +413,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .project-caption { margin-top: 1rem; flex-wrap: wrap; gap: .45rem; }
   .resume-grid { padding-top: .4rem; }
   .resume .button { padding-inline: .75rem; }
+  .email { font-size: min(var(--h1), 6.3vw); }
   .footline { flex-wrap: wrap; }
   .study-lead, .study-layout, .priorities, .person, .persona-details > div, .flow {
     grid-template-columns: 1fr;
@@ -387,9 +448,23 @@ body:has(dialog[open]) { overflow: hidden; }
   .flow li:not(:last-child)::after { height: calc(100% - .75rem); width: 1px; top: 1.25rem; left: .375rem; }
   .wires { grid-template-columns: 1fr; justify-items: center; gap: 2rem; padding: 1.5rem; }
   .wires img { width: min(100%, 15rem); }
-  .features { padding-right: 0; }
-  .features:has(details[open]) { min-height: 0; }
-  .screen { position: static; width: 100%; margin-bottom: 1.5rem; }
+  /* Stack the screens with their captions. Keep the whole phone in view. */
+  .chapters { display: block; }
+  .contents { grid-column: auto; grid-row: auto; }
+  #chapters { position: static; }
+  .features {
+    --screen-size: min(68vw, 18rem);
+    --stage-height: calc(2 * var(--screen-size) + 3rem);
+    margin-top: 1.5rem;
+    gap: 2.75rem;
+  }
+  .feature-row { grid-auto-flow: row; gap: 2.75rem; }
+  .feature-row::before { content: none; }
+  .screen { background: var(--art); border-radius: var(--radius); }
+  .feature-row figcaption { margin-top: 1.25rem; padding: 0; }
+  .feature-row p { margin-top: .4rem; }
+  #reflection, .reflections { display: block; }
+  #reflection > .h1 { margin-top: 1rem; }
 }
 
 /* 5 · Print just the homepage résumé, including the contact email. */
